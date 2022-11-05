@@ -268,7 +268,7 @@ end
 endmodule
 ```  
 
-**output: **  
+**output:**  
 
 ![image](https://user-images.githubusercontent.com/113415528/200118793-a51de5db-9eb0-4a18-b1ac-711bd28183d1.png)
 
