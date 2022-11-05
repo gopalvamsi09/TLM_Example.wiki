@@ -6,6 +6,7 @@ This UVM TLM example uses put ports, get ports and TLM FIFOs to build a testbenc
 
                         Fig 1: Image of testbench.
 
+## Packet
 A class called "packet" that will be transferred to the all the components of the testbench. It has two variables 'a' and 'b' that will be randomized before sending.  
 
 ```
@@ -24,7 +25,7 @@ class packet extends uvm_object;
 
 endclass
 ```  
-
+## Subcomponent1
 A class called 'subcomp1' is created that uses 'uvm_blocking_put_port' that accepts a data object of the packet and randomized and sent via put port handle by calling put() method. Many such packets can be send via simple repet loop.
 
 ```
@@ -58,7 +59,7 @@ class subcomp1 extends uvm_component;
   endtask
 endclass
 ```  
-
+## componentA
 The class componentA has the subcomponent1 that has connected to the TLM FIFO of depth 2 since componentA and componentB transfer rates are different. The componentA uses the uvm_blocking_get_export to transfer packet to the componentB. At every 50ns the TLM FIFO is checked for whether it is full or not.
 ```
 class componentA extends uvm_component;
@@ -99,7 +100,7 @@ class componentA extends uvm_component;
 
  endclass
 ```  
-
+## subcomponent2
 The class subcomp2 is created and has the delay to get packet and uses the uvm_blocking_get_port to get the data of type packet at every 100ns and transfer it through uvm_blocking_put_port.
 
 ```
@@ -134,6 +135,8 @@ class subcomp2 extends uvm_component;
 
 endclass
 ```  
+## subcomponent3  
+
 The subcomponent3 has slightly delay than the other components. It uses the uvm_blocking_get_port to get the data at every 200ns. 
 
 ```
@@ -164,7 +167,7 @@ class subcomp3 extends uvm_component;
 
 endclass
 ```  
-
+## componentB
 The class componentB has 2 subcomponents subcomp2 and subcomp3 and one TLM FIFO in between the two subcomponents because these two subcomponents has different transfer rates. The componentB uses uvm_tlm_fifo port for TLM FIFO and uvm_blocking_get_port to get the data packets from componentA. Here also the TLM FIFO is checked whether it is full or not for every 50ns.
 ```
 class componentB extends uvm_component;
@@ -206,7 +209,7 @@ endfunction
   endtask
 endclass
 ```  
-
+## ENV
 The env class is the top level class in which componentA and componentB are instantiated directly within this class. In this example the connection between the both components can be done in the connect phase of the env.  
 ```
 class env extends uvm_env;
@@ -244,7 +247,7 @@ endfunction
 
 endclass
 ```  
-
+## module
 Testbench module is initiated in the following code.
 ``` 
 `include "uvm_macros.svh"
