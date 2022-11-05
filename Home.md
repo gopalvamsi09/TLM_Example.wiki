@@ -59,6 +59,8 @@ class subcomp1 extends uvm_component;
 endclass
 ```  
 
+The class componentA has the subcomponent1 that has connected to the TLM FIFO since componentA and componentB transfer rates are different.  
+```
 class componentA extends uvm_component;
   `uvm_component_utils(componentA)
 
