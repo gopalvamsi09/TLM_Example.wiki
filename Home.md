@@ -205,4 +205,62 @@ endfunction
 
   endtask
 endclass
+```  
+
+The env class is the top level class in which componentA and componentB are instantiated directly within this class. In this example the connection between the both components can be done in the connect phase of the env.  
+```
+class env extends uvm_env;
+  `uvm_component_utils(env)
+
+  function new(string name = "env",uvm_component parent = null);
+    super.new(name,parent);
+  endfunction
+
+  componentA compA;
+  componentB compB;
+  int m_tx;
+
+  virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    compA = componentA::type_id::create("compA",this);
+    compB = componentB::type_id::create("compB",this);
+    std::randomize(m_tx) with {m_tx inside {3};};
+    `uvm_info("ENV",$sformatf("created %0d packets in total",m_tx),UVM_LOW);
+    compA.m_tx = m_tx;
+    compB.m_tx = m_tx;
+  endfunction
+
+  virtual function void connect_phase(uvm_phase phase);
+  super.connect_phase(phase);
+compB.m_get_port.connect(compA.m_get_export);
+endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    super.run_phase(phase);
+    phase.raise_objection(this);
+    #5000;
+    phase.drop_objection(this);
+  endtask
+
+endclass
+```  
+
+Testbench module is initiated in the following code.
+``` 
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+
+`include "packet.sv"
+`include "subcomp1.sv"
+`include "componentA.sv"
+`include "subcomp2.sv"
+`include "subcomp3.sv"
+`include "componentB.sv"
+`include "environment.sv"
+
+module tb;
+initial begin
+  run_test("env");
+end
+endmodule
 ```
