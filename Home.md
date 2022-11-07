@@ -60,7 +60,7 @@ class subcomp1 extends uvm_component;
 endclass
 ```  
 ## componentA
-The class componentA has the subcomponent1 that has connected to the TLM FIFO of depth 2 since componentA and componentB transfer rates are different. The componentA uses the uvm_blocking_get_export to transfer packet to the componentB. At every 50ns the TLM FIFO is checked for whether it is full or not.
+The class componentA has the subcomponent1 that has connected to the TLM FIFO of depth 2 since componentA and componentB transfer rates are different. The componentA uses the uvm_blocking_get_export to transfer packet to the componentB. At every 40ns the TLM FIFO is checked for whether it is full or not.
 ```
 class componentA extends uvm_component;
   `uvm_component_utils(componentA)
@@ -93,7 +93,7 @@ class componentA extends uvm_component;
 
   virtual task run_phase(uvm_phase phase);
     forever begin
-      #50 if(m_tlm_fifo.is_full())
+      #40 if(m_tlm_fifo.is_full())
             `uvm_info("COMPA","component A: TLM FIFO is full!",UVM_MEDIUM);
           end
    endtask
@@ -274,5 +274,5 @@ endmodule
 
                                 Fig 2: Output image  
 
-As per the code the 3 packets are generated and sent from the subcomp1 to componentA: TLM FIFO for every 50ns. S0 at each 50,100 and 150ns the packets are forwarded from subcomp1 to componentA:TLM FIFO. The subcomponent2 receives these packets one by one at every 100ns. So the three packets are received to the subcomponent2 at 100,200 and 300ns. Then the subcomponent2 forwarded these packets to the componentB: TLM FIFO. The subcomponent3 receives the packets at every 200ns. So the three packets are received to the subcomponent3 at 200,400 and 600ns. The TLM FIFOs(depth 2) of two components is checked for full or not for every 50ns. So here the componentA:TLM FIFO is not full for every 50ns. The componentB:TLM FIFO is full at 300 and 350ns.   
+As per the code the 3 packets are generated and sent from the subcomp1 to componentA: TLM FIFO for every 50ns. S0 at each 50,100 and 150ns the packets are forwarded from subcomp1 to componentA:TLM FIFO. The subcomponent2 receives these packets one by one at every 100ns. So the three packets are received to the subcomponent2 at 100,200 and 300ns. Then the subcomponent2 forwarded these packets to the componentB: TLM FIFO. The subcomponent3 receives the packets at every 200ns. So the three packets are received to the subcomponent3 at 200,400 and 600ns. The TLM FIFOs(depth 2) of two components is checked for full or not for every 40ns and 50ns. So here the componentA:TLM FIFO is full at 160ns. The componentB:TLM FIFO is full at 300 and 350ns.   
 
