@@ -270,7 +270,8 @@ endmodule
 
 **output:**  
 
-![image](https://user-images.githubusercontent.com/113415528/200118793-a51de5db-9eb0-4a18-b1ac-711bd28183d1.png)  
+![image](https://user-images.githubusercontent.com/113415528/200237306-f7840e5c-39e1-4a61-b117-aff6cc4c54e9.png)
+ 
 
                                 Fig 2: Output image  
 
