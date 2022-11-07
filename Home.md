@@ -270,5 +270,9 @@ endmodule
 
 **output:**  
 
-![image](https://user-images.githubusercontent.com/113415528/200118793-a51de5db-9eb0-4a18-b1ac-711bd28183d1.png)
+![image](https://user-images.githubusercontent.com/113415528/200118793-a51de5db-9eb0-4a18-b1ac-711bd28183d1.png)  
+
+                                Fig 2: Output image  
+
+As per the code the 3 packets are generated and sent from the subcomp1 to componentA: TLM FIFO for every 50ns. S0 at each 50,100 and 150ns the packets are forwarded from subcomp1 to componentA:TLM FIFO. The subcomponent2 receives these packets one by one at every 100ns.    
 
